@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0e6d2"/>
+      <stop offset="100%" stop-color="#b8956a"/>
+    </linearGradient>
+    <linearGradient id="bleu" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5cb8e8"/>
+      <stop offset="100%" stop-color="#1e6fa8"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="180" fill="url(#bg)"/>
+  <rect x="18" y="28" width="72" height="92" rx="8" fill="url(#bleu)" transform="rotate(-6 54 74)"/>
+  <text x="54" y="100" font-family="Arial Black, Arial" font-size="50" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(-6 54 74)">7</text>
+  <rect x="98" y="44" width="72" height="92" rx="8" fill="#e8a040" transform="rotate(6 134 90)"/>
+  <text x="134" y="115" font-family="Arial Black, Arial" font-size="54" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(6 134 90)">A</text>
+  <text x="198" y="102" font-family="Arial, sans-serif" font-size="27" font-weight="900" fill="#1e6fa8" text-anchor="middle">DES CHIFFRES</text>
+  <text x="205" y="134" font-family="Arial, sans-serif" font-size="27" font-weight="900" fill="#3a9bd4" text-anchor="middle">&amp; DES LETTRES</text>
+</svg>

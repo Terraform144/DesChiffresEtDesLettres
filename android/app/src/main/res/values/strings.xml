@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Des Chiffres et des Lettres</string>
+    <string name="title_activity_main">Des Chiffres et des Lettres</string>
+    <string name="package_name">com.dceldl.app</string>
+    <string name="custom_url_scheme">com.dceldl.app</string>
+</resources>

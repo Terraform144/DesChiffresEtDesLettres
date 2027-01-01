@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Des Chiffres et des Lettres</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Écran d'accueil -->
+        <div id="screen-home" class="screen active">
+            <div class="logo-container">
+                <h1 class="game-logo">
+                    <span class="logo-chiffres">DES CHIFFRES</span>
+                    <span class="logo-et">&</span>
+                    <span class="logo-lettres">DES LETTRES</span>
+                </h1>
+            </div>
+            <div class="menu-buttons">
+                <button class="btn btn-primary" id="btn-chiffres">DES CHIFFRES</button>
+                <button class="btn btn-primary" id="btn-lettres">DES LETTRES</button>
+                <button class="btn btn-secondary" id="btn-duel">DUEL</button>
+                <button class="btn btn-secondary" id="btn-scores">SCORES</button>
+                <button class="btn btn-secondary" id="btn-options">OPTIONS</button>
+            </div>
+            <div class="footer-tv">Une adaptation pour Google TV</div>
+        </div>
+
+        <!-- Écran Des Chiffres (Le Compte est Bon) -->
+        <div id="screen-chiffres" class="screen">
+            <div class="duel-banner" id="duel-banner-chiffres" style="display:none;">
+                <span id="duel-banner-text-chiffres"></span>
+            </div>
+            <div class="game-header">
+                <button class="btn btn-back" id="btn-back-chiffres">← Retour</button>
+                <h2>LE COMPTE EST BON</h2>
+                <div class="timer" id="timer-chiffres">45</div>
+            </div>
+            <div class="target-container">
+                <div class="target-label">Objectif :</div>
+                <div class="target-number" id="target-number">0</div>
+            </div>
+            <div class="plaques-container" id="plaques-container">
+                <!-- Les 6 plaques seront générées en JS -->
+            </div>
+            <div class="calcul-container">
+                <div class="calcul-display" id="calcul-display"></div>
+                <div class="operations-pad">
+                    <button class="btn btn-op" data-op="+" data-zone="ops">+</button>
+                    <button class="btn btn-op" data-op="-" data-zone="ops">−</button>
+                    <button class="btn btn-op" data-op="*" data-zone="ops">×</button>
+                    <button class="btn btn-op" data-op="/" data-zone="ops">÷</button>
+                    <button class="btn btn-op" data-op="reset" data-zone="ops">C</button>
+                    <button class="btn btn-op" data-op="back" data-zone="ops">⌫</button>
+                </div>
+            </div>
+            <div class="result-container">
+                <div class="result-label">Résultat :</div>
+                <div class="result-value" id="result-value">0</div>
+            </div>
+        </div>
+
+        <!-- Écran Des Lettres (Le Mot le Plus Long) -->
+        <div id="screen-lettres" class="screen">
+            <div class="duel-banner" id="duel-banner-lettres" style="display:none;">
+                <span id="duel-banner-text-lettres"></span>
+            </div>
+            <div class="game-header">
+                <button class="btn btn-back" id="btn-back-lettres">← Retour</button>
+                <h2>LE MOT LE PLUS LONG</h2>
+                <div class="timer" id="timer-lettres">30</div>
+            </div>
+            <div class="tirage-container" id="tirage-container">
+                <!-- Les 10 lettres seront générées en JS -->
+            </div>
+            <div class="mot-container">
+                <input type="text" id="mot-input" class="mot-input" placeholder="Votre mot..." maxlength="10" autocomplete="off" readonly inputmode="none">
+                <button class="btn btn-validate" id="btn-validate-mot">OK</button>
+            </div>
+            <div class="mots-trouves" id="mots-trouves">
+                <!-- Les mots trouvés s'affichent ici -->
+            </div>
+        </div>
+
+        <!-- Écran Transition Duel -->
+        <div id="screen-transition" class="screen">
+            <div class="transition-container">
+                <div class="transition-manche" id="transition-manche">Manche 1/6</div>
+                <div class="transition-joueur" id="transition-joueur">JOUEUR 1</div>
+                <div class="transition-type" id="transition-type">🔤 LETTRES</div>
+                <div class="transition-score" id="transition-score">J1: 0 — J2: 0</div>
+                <div class="transition-countdown" id="transition-countdown">3</div>
+            </div>
+        </div>
+
+        <!-- Écran Duel -->
+        <div id="screen-duel" class="screen">
+            <div class="game-header">
+                <button class="btn btn-back" id="btn-back-duel">← Retour</button>
+                <h2>DUEL 2 JOUEURS</h2>
+                <div class="timer" id="duel-info">Manche 1/6</div>
+            </div>
+            <div class="duel-container" id="duel-container">
+                <div class="joueur-card" id="joueur1-card">
+                    <h3>JOUEUR 1</h3>
+                    <div class="joueur-score" id="score-j1">0</div>
+                </div>
+                <div class="duel-vs">VS</div>
+                <div class="joueur-card" id="joueur2-card">
+                    <h3>JOUEUR 2</h3>
+                    <div class="joueur-score" id="score-j2">0</div>
+                </div>
+            </div>
+            <div class="duel-actions">
+                <button class="btn btn-primary" id="btn-duel-chiffres">▶ Manche Chiffres</button>
+                <button class="btn btn-secondary" id="btn-duel-lettres">▶ Manche Lettres</button>
+            </div>
+        </div>
+
+        <!-- Écran Scores -->
+        <div id="screen-scores" class="screen">
+            <div class="game-header">
+                <button class="btn btn-back" id="btn-back-scores">← Retour</button>
+                <h2>SCORES & HISTORIQUE</h2>
+                <button class="btn btn-back" id="btn-reset-scores">Reset</button>
+            </div>
+            <div class="scores-globaux" id="scores-globaux">
+                <div class="score-global">J1: <span id="global-j1">0</span> 🏆</div>
+                <div class="score-global">J2: <span id="global-j2">0</span> 🏆</div>
+            </div>
+            <div class="historique" id="historique-parties">
+                <!-- Historique rempli en JS -->
+            </div>
+        </div>
+
+        <!-- Écran Victoire Duel -->
+        <div id="screen-victoire" class="screen">
+            <div class="victoire-modal">
+                <div class="victoire-titre">🏆 VICTOIRE 🏆</div>
+                <div class="victoire-gagnant" id="victoire-gagnant">JOUEUR 1 GAGNE !</div>
+                <div class="victoire-score" id="victoire-score">J1: 0 — J2: 0</div>
+                <button class="btn btn-primary btn-victoire-ok" id="btn-victoire-ok">CONTINUER</button>
+            </div>
+        </div>
+
+        <!-- Écran Options -->
+        <div id="screen-options" class="screen">
+            <div class="game-header">
+                <button class="btn btn-back" id="btn-back-options">← Retour</button>
+                <h2>OPTIONS</h2>
+            </div>
+            <div class="options-container">
+                <div class="option-item">
+                    <label for="toggle-son">Son</label>
+                    <input type="checkbox" id="toggle-son" checked>
+                </div>
+                <div class="option-item">
+                    <label for="difficulte">Difficulté Chiffres</label>
+                    <select id="difficulte">
+                        <option value="facile">Facile</option>
+                        <option value="moyen" selected>Moyen</option>
+                        <option value="difficile">Difficile</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dict.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/chiffres.js"></script>
+    <script src="js/lettres.js"></script>
+    <script src="js/sons.js"></script>
+    <script src="js/duel.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

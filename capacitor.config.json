@@ -1,0 +1,17 @@
+{
+  "appId": "com.dceldl.app",
+  "appName": "Des Chiffres et des Lettres",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0a1a3f",
+    "minWebViewVersion": 60
+  },
+  "plugins": {
+    "SplashScreen": {
+      "backgroundColor": "#0a1a3f",
+      "showSpinner": false
+    }
+  }
+}

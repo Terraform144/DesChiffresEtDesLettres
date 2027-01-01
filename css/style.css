@@ -1,0 +1,700 @@
+/* ===== STYLES GLOBAUX — OPTIMISÉ 16:9 / 4K / Google TV ===== */
+/* Thème vintage "Des Chiffres et des Lettres" : fiches bleu clair, panneau jaune biscuit, fond pastel */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    user-select: none;
+}
+
+:root {
+    --u: min(1vh, 0.5625vw);
+    /* Fiche lettre : bleu clair / gris-bleu, texte noir */
+    --fiche: #b8d0d8;
+    --fiche-texte: #1a1a1a;
+    /* Bleu soutenu pour la modale de victoire */
+    --bleu-vif: #3d6e9e;
+    --bleu-fonce: #2c5478;
+    /* Panneau jaune biscuit */
+    --biscuit: #f0cf5a;
+    --biscuit-fonce: #e0b840;
+    /* Fond pastel */
+    --fond: #d4e0d8;
+    /* Texte général */
+    --texte: #2a2a2a;
+    --texte-clair: #555;
+    /* Timer rouge vintage */
+    --timer: #c03028;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background: #c8d0c8;
+    overflow: hidden;
+}
+
+body {
+    color: var(--texte);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Conteneur 16:9 — fond pastel avec taches colorées style plateau vintage */
+#app {
+    position: relative;
+    width: 100vw;
+    height: 56.25vw;
+    max-width: 177.78vh;
+    max-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--fond);
+    overflow: hidden;
+}
+
+/* Taches pastel abstraites en arrière-plan (style plateau vintage) */
+#app::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at 12% 20%, rgba(240, 180, 180, 0.5) 0%, transparent 18%),
+        radial-gradient(circle at 85% 15%, rgba(180, 210, 240, 0.5) 0%, transparent 15%),
+        radial-gradient(circle at 25% 75%, rgba(240, 220, 150, 0.45) 0%, transparent 16%),
+        radial-gradient(circle at 70% 80%, rgba(180, 230, 190, 0.5) 0%, transparent 18%),
+        radial-gradient(circle at 50% 40%, rgba(220, 190, 240, 0.35) 0%, transparent 20%),
+        radial-gradient(circle at 92% 55%, rgba(240, 190, 170, 0.4) 0%, transparent 12%),
+        radial-gradient(circle at 5% 55%, rgba(170, 210, 230, 0.4) 0%, transparent 12%),
+        radial-gradient(circle at 40% 10%, rgba(240, 230, 170, 0.4) 0%, transparent 10%),
+        radial-gradient(circle at 60% 90%, rgba(190, 220, 240, 0.4) 0%, transparent 14%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Lignes verticales subtiles style décor */
+#app::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg,
+        transparent 0%,
+        transparent calc(10% - 1px),
+        rgba(255,255,255,0.12) 10%,
+        transparent calc(10% + 1px),
+        transparent 20%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Padding 100px */
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    padding: 100px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+}
+
+/* ===== ÉCRAN ACCUEIL ===== */
+.logo-container {
+    text-align: center;
+    margin-bottom: calc(var(--u) * 5);
+}
+
+.game-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 0.8);
+}
+
+.logo-chiffres {
+    font-size: calc(var(--u) * 7);
+    font-weight: 900;
+    color: var(--fiche-texte);
+    letter-spacing: calc(var(--u) * 0.6);
+    line-height: 1.1;
+}
+
+.logo-et {
+    font-size: calc(var(--u) * 3);
+    color: var(--texte-clair);
+    font-weight: 700;
+}
+
+.logo-lettres {
+    font-size: calc(var(--u) * 7);
+    font-weight: 900;
+    color: var(--fiche-texte);
+    letter-spacing: calc(var(--u) * 0.6);
+    line-height: 1.1;
+}
+
+.menu-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 1.8);
+    width: calc(var(--u) * 30);
+}
+
+.footer-tv {
+    position: absolute;
+    bottom: calc(var(--u) * 2);
+    font-size: calc(var(--u) * 1.1);
+    color: var(--texte-clair);
+    opacity: 0.7;
+}
+
+/* ===== BOUTONS — panneau jaune biscuit, sans cadre ===== */
+.btn {
+    padding: calc(var(--u) * 1.4) calc(var(--u) * 3);
+    font-size: calc(var(--u) * 1.9);
+    font-weight: bold;
+    border: none;
+    border-radius: calc(var(--u) * 0.3);
+    cursor: pointer;
+    transition: transform 0.12s, filter 0.12s;
+    text-transform: uppercase;
+    letter-spacing: calc(var(--u) * 0.15);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn-primary {
+    background: var(--biscuit);
+    color: var(--texte);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.06);
+}
+
+.btn-secondary {
+    background: var(--fiche);
+    color: var(--fiche-texte);
+}
+
+.btn-secondary:hover {
+    filter: brightness(1.05);
+}
+
+.btn-back {
+    background: var(--fiche);
+    color: var(--fiche-texte);
+    font-size: calc(var(--u) * 1.3);
+    padding: calc(var(--u) * 0.9) calc(var(--u) * 2);
+}
+
+.btn-validate {
+    background: var(--biscuit-fonce);
+    color: var(--texte);
+    font-size: calc(var(--u) * 3);
+    padding: calc(var(--u) * 2.6) calc(var(--u) * 4);
+    border-radius: calc(var(--u) * 0.4);
+}
+
+/* ===== HEADER JEU ===== */
+.game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: calc(var(--u) * 2.5);
+}
+
+.game-header h2 {
+    font-size: calc(var(--u) * 2.8);
+    color: var(--texte);
+    letter-spacing: calc(var(--u) * 0.35);
+    font-weight: 900;
+}
+
+.timer {
+    font-size: calc(var(--u) * 3.2);
+    font-weight: bold;
+    color: var(--timer);
+    background: var(--biscuit);
+    padding: calc(var(--u) * 0.8) calc(var(--u) * 2.2);
+    border-radius: calc(var(--u) * 0.3);
+    min-width: calc(var(--u) * 8);
+    text-align: center;
+}
+
+.timer.warning {
+    animation: pulse 0.5s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+
+/* ===== ÉCRAN CHIFFRES ===== */
+.target-container {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 2);
+    margin-bottom: calc(var(--u) * 2.5);
+    background: var(--biscuit);
+    padding: calc(var(--u) * 1.2) calc(var(--u) * 3.5);
+    border-radius: calc(var(--u) * 0.3);
+}
+
+.target-label {
+    font-size: calc(var(--u) * 1.8);
+    color: var(--texte);
+    opacity: 0.75;
+}
+
+.target-number {
+    font-size: calc(var(--u) * 4.5);
+    font-weight: 900;
+    color: var(--texte);
+    min-width: calc(var(--u) * 11);
+    text-align: center;
+}
+
+.plaques-container {
+    display: flex;
+    gap: calc(var(--u) * 1.2);
+    margin-bottom: calc(var(--u) * 2.5);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Plaques = fiches bleu clair, comme les lettres */
+.plaque {
+    width: calc(var(--u) * 8.5);
+    height: calc(var(--u) * 10.5);
+    background: var(--fiche);
+    color: var(--fiche-texte);
+    font-size: calc(var(--u) * 3.2);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--u) * 0.2);
+    cursor: pointer;
+    transition: transform 0.12s, opacity 0.25s;
+}
+
+.plaque:hover {
+    transform: translateY(calc(var(--u) * -0.4));
+}
+
+.plaque.used {
+    opacity: 0.18;
+    pointer-events: none;
+}
+
+.plaque.selected {
+    background: var(--biscuit);
+    transform: translateY(calc(var(--u) * -0.7));
+}
+
+.calcul-container {
+    width: 100%;
+    max-width: calc(var(--u) * 55);
+    margin-bottom: calc(var(--u) * 1.8);
+}
+
+.calcul-display {
+    background: var(--fiche);
+    padding: calc(var(--u) * 1.3) calc(var(--u) * 2.2);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 2.3);
+    min-height: calc(var(--u) * 5.5);
+    margin-bottom: calc(var(--u) * 1.3);
+    text-align: right;
+    color: var(--fiche-texte);
+    font-family: 'Courier New', monospace;
+}
+
+.operations-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(var(--u) * 0.9);
+}
+
+.btn-op {
+    background: var(--biscuit);
+    color: var(--texte);
+    font-size: calc(var(--u) * 2.3);
+    padding: calc(var(--u) * 1.3);
+    border-radius: calc(var(--u) * 0.3);
+}
+
+.btn-op:hover {
+    filter: brightness(1.06);
+}
+
+.result-container {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 1.3);
+    background: var(--biscuit);
+    padding: calc(var(--u) * 1) calc(var(--u) * 2.8);
+    border-radius: calc(var(--u) * 0.3);
+}
+
+.result-label {
+    font-size: calc(var(--u) * 1.7);
+    color: var(--texte);
+    opacity: 0.75;
+}
+
+.result-value {
+    font-size: calc(var(--u) * 2.8);
+    font-weight: bold;
+    color: var(--texte);
+    min-width: calc(var(--u) * 7);
+}
+
+.result-value.exact {
+    color: var(--timer);
+    animation: pulse 0.5s infinite alternate;
+}
+
+/* ===== ÉCRAN LETTRES ===== */
+.tirage-container {
+    display: flex;
+    gap: calc(var(--u) * 1);
+    margin-bottom: calc(var(--u) * 3.5);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Lettres = fiches bleu clair, texte noir, SANS différenciation consonne/voyelle */
+.lettre {
+    width: calc(var(--u) * 7.5);
+    height: calc(var(--u) * 9.5);
+    background: var(--fiche);
+    color: var(--fiche-texte);
+    font-size: calc(var(--u) * 3.8);
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: calc(var(--u) * 0.2);
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+/* Plus de classe .consonne différenciée — même thème partout */
+
+.lettre.lettre-utilisee {
+    background: rgba(184, 208, 216, 0.25);
+    transform: scale(0.82);
+    opacity: 0.3;
+}
+
+.mot-container {
+    display: flex;
+    gap: calc(var(--u) * 1.5);
+    margin-bottom: calc(var(--u) * 2.5);
+    width: 100%;
+    max-width: calc(var(--u) * 70);
+}
+
+.mot-input {
+    flex: 1;
+    padding: calc(var(--u) * 2.6) calc(var(--u) * 3);
+    font-size: calc(var(--u) * 4.2);
+    border: none;
+    border-radius: calc(var(--u) * 0.4);
+    background: var(--fiche);
+    color: var(--fiche-texte);
+    text-transform: uppercase;
+    outline: none;
+    text-align: center;
+    letter-spacing: calc(var(--u) * 0.4);
+}
+
+.mot-input:focus {
+    background: #c8dde5;
+}
+
+.mot-input::placeholder {
+    color: var(--texte-clair);
+    opacity: 0.4;
+}
+
+.mots-trouves {
+    display: flex;
+    flex-wrap: wrap;
+    gap: calc(var(--u) * 0.9);
+    justify-content: center;
+    max-width: calc(var(--u) * 55);
+}
+
+.mot-trouve {
+    background: var(--biscuit);
+    color: var(--texte);
+    padding: calc(var(--u) * 0.7) calc(var(--u) * 1.6);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 1.5);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* ===== DUEL ===== */
+.duel-container {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--u) * 4);
+    margin-bottom: calc(var(--u) * 3.5);
+}
+
+.joueur-card {
+    background: var(--fiche);
+    padding: calc(var(--u) * 2.5) calc(var(--u) * 4.5);
+    border-radius: calc(var(--u) * 0.3);
+    text-align: center;
+    min-width: calc(var(--u) * 18);
+    transition: transform 0.25s, background 0.25s;
+}
+
+.joueur-card.actif {
+    background: var(--biscuit);
+    transform: scale(1.04);
+}
+
+.joueur-card h3 {
+    font-size: calc(var(--u) * 1.9);
+    margin-bottom: calc(var(--u) * 0.8);
+    color: var(--fiche-texte);
+}
+
+.joueur-score {
+    font-size: calc(var(--u) * 4.5);
+    font-weight: 900;
+    color: var(--texte);
+}
+
+.duel-vs {
+    font-size: calc(var(--u) * 2.8);
+    font-weight: bold;
+    color: var(--texte-clair);
+}
+
+.duel-actions {
+    display: flex;
+    gap: calc(var(--u) * 1.8);
+}
+
+/* ===== SCORES ===== */
+.scores-globaux {
+    display: flex;
+    gap: calc(var(--u) * 2.5);
+    margin-bottom: calc(var(--u) * 2.5);
+}
+
+.score-global {
+    background: var(--biscuit);
+    padding: calc(var(--u) * 1.3) calc(var(--u) * 2.8);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 1.9);
+    font-weight: bold;
+    color: var(--texte);
+}
+
+.historique {
+    width: 100%;
+    max-width: calc(var(--u) * 65);
+    max-height: calc(var(--u) * 38);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 0.9);
+}
+
+.partie-item {
+    background: var(--fiche);
+    color: var(--fiche-texte);
+    padding: calc(var(--u) * 1) calc(var(--u) * 1.8);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 1.4);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ===== OPTIONS ===== */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--u) * 2.2);
+    width: 100%;
+    max-width: calc(var(--u) * 38);
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--fiche);
+    padding: calc(var(--u) * 1.3) calc(var(--u) * 2.2);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 1.7);
+    color: var(--fiche-texte);
+}
+
+.option-item select {
+    padding: calc(var(--u) * 0.7) calc(var(--u) * 1.3);
+    font-size: calc(var(--u) * 1.3);
+    border-radius: calc(var(--u) * 0.2);
+    background: var(--biscuit);
+    color: var(--texte);
+    border: none;
+}
+
+.option-item input[type="checkbox"] {
+    width: calc(var(--u) * 2.3);
+    height: calc(var(--u) * 2.3);
+    cursor: pointer;
+    accent-color: var(--biscuit-fonce);
+}
+
+/* ===== FOCUS TÉLÉCOMMANDE ===== */
+.tv-focus {
+    outline: calc(var(--u) * 0.35) solid var(--biscuit-fonce) !important;
+    outline-offset: calc(var(--u) * 0.2);
+    transform: scale(1.06);
+    z-index: 10;
+}
+
+.plaque.tv-focus,
+.lettre.tv-focus {
+    background: var(--biscuit);
+}
+
+.btn.tv-focus {
+    filter: brightness(0.92);
+}
+
+.mot-input.tv-focus {
+    background: var(--biscuit);
+}
+
+/* ===== BANDEAU DUEL (sur écrans de jeu) ===== */
+.duel-banner {
+    width: 100%;
+    background: var(--biscuit-fonce);
+    color: var(--texte);
+    padding: calc(var(--u) * 0.7) calc(var(--u) * 2);
+    border-radius: calc(var(--u) * 0.3);
+    font-size: calc(var(--u) * 1.5);
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: calc(var(--u) * 1.5);
+    letter-spacing: calc(var(--u) * 0.1);
+}
+
+/* ===== ÉCRAN TRANSITION DUEL ===== */
+.transition-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 1.5);
+}
+
+.transition-manche {
+    font-size: calc(var(--u) * 2.2);
+    color: var(--texte-clair);
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: calc(var(--u) * 0.3);
+}
+
+.transition-joueur {
+    font-size: calc(var(--u) * 6);
+    font-weight: 900;
+    color: var(--fiche-texte);
+    letter-spacing: calc(var(--u) * 0.4);
+}
+
+.transition-type {
+    font-size: calc(var(--u) * 3.5);
+    font-weight: bold;
+    color: var(--texte);
+    background: var(--biscuit);
+    padding: calc(var(--u) * 0.8) calc(var(--u) * 3);
+    border-radius: calc(var(--u) * 0.3);
+}
+
+.transition-score {
+    font-size: calc(var(--u) * 2);
+    color: var(--texte-clair);
+    font-weight: bold;
+}
+
+.transition-countdown {
+    font-size: calc(var(--u) * 8);
+    font-weight: 900;
+    color: var(--timer);
+    animation: pulse 1s infinite alternate;
+}
+
+/* ===== MODALE DE VICTOIRE (DUEL) ===== */
+.victoire-modal {
+    background: linear-gradient(160deg, var(--bleu-vif) 0%, var(--bleu-fonce) 100%);
+    border: calc(var(--u) * 0.6) solid var(--biscuit);
+    border-radius: calc(var(--u) * 1.2);
+    padding: calc(var(--u) * 6) calc(var(--u) * 8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 3.5);
+    box-shadow: 0 calc(var(--u) * 1.5) calc(var(--u) * 5) rgba(0, 0, 0, 0.45);
+    text-align: center;
+    max-width: calc(var(--u) * 90);
+}
+
+.victoire-titre {
+    font-size: calc(var(--u) * 4.5);
+    font-weight: 900;
+    color: var(--biscuit);
+    letter-spacing: calc(var(--u) * 0.6);
+    text-transform: uppercase;
+}
+
+.victoire-gagnant {
+    font-size: calc(var(--u) * 13);
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.05;
+    letter-spacing: calc(var(--u) * 0.3);
+    text-shadow: calc(var(--u) * 0.3) calc(var(--u) * 0.4) 0 rgba(0, 0, 0, 0.35);
+    animation: pulse 0.8s infinite alternate;
+}
+
+.victoire-score {
+    font-size: calc(var(--u) * 4);
+    font-weight: bold;
+    color: var(--fiche-texte);
+    background: var(--biscuit);
+    padding: calc(var(--u) * 1.5) calc(var(--u) * 5);
+    border-radius: calc(var(--u) * 0.5);
+    letter-spacing: calc(var(--u) * 0.2);
+}
+
+.btn-victoire-ok {
+    font-size: calc(var(--u) * 2.6);
+    padding: calc(var(--u) * 1.8) calc(var(--u) * 5);
+    margin-top: calc(var(--u) * 1.5);
+}

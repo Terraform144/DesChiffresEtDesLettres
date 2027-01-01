@@ -1,0 +1,22 @@
+{
+  "name": "des-chiffres-et-des-lettres",
+  "version": "1.0.0",
+  "description": "Jeu Des Chiffres et des Lettres pour Google TV / Android TV",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "build:android": "npx cap sync android && cd android && ./gradlew assembleRelease",
+    "build:apk": "npx cap sync android && cd android && ./gradlew bundleRelease"
+  },
+  "keywords": ["jeu", "chiffres", "lettres", "android-tv", "google-tv"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/android": "^6.0.0",
+    "serve": "^14.2.0"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.0.0"
+  }
+}
